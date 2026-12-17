@@ -1,0 +1,27 @@
+command:
+  - uvicorn
+  - app:app
+  - --host
+  - 0.0.0.0
+  - --port
+  - "8000"
+
+# OAuth scopes on the signed-in user's forwarded token. `sql` (added
+# 2026-12-08) lets the app write query logs to aml_query_logs via the
+# Statement Execution API on behalf of the signed-in user; the app's own
+# service principal also has direct SELECT/MODIFY grants on the table and
+# CAN_USE on the warehouse, which covers API-key-authenticated requests.
+user_api_scopes:
+  - model-serving
+  - sql
+
+resources:
+  - name: rag-bot-api-key
+    type: SECRET
+    secret:
+      secret_scope: rag-app-secrets
+      secret_key: bot_api_key
+
+env:
+  - name: BOT_API_KEY
+    valueFrom: rag-bot-api-key

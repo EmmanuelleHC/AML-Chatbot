@@ -1,0 +1,29 @@
+# databricks.yml (resource file for rag_current_bundle)
+# Job resource that runs the RAG pipeline in src/rag_current_bundle/main.ipynb.
+#
+# NOTE: This file is picked up by the root databricks.yml via
+# `include: resources/*.yml`. Bundle name, variables, and dev/prod targets
+# are defined in the ROOT databricks.yml — redefining them here conflicts.
+# (vs_endpoint, llm_endpoint, embedding_endpoint are hardcoded in main.ipynb's
+# CONFIG cell, so they are not job parameters.)
+
+resources:
+  jobs:
+    rag_notebook_job:
+      name: "rag_notebook_job"
+
+      # Job-level parameters — these match the widget keys main.ipynb reads
+      # in its CONFIG cell (dbutils.widgets: "catalog", "schema").
+      parameters:
+        - name: catalog
+          default: ${var.catalog}
+        - name: schema
+          default: ${var.schema}
+
+      tasks:
+        - task_key: run_main_notebook
+          notebook_task:
+            notebook_path: ../src/rag_current_bundle/main.ipynb
+            # base_parameters omitted: job-level parameters above are passed
+            # to the notebook widgets automatically.
+          # Serverless compute is used — no cluster config needed.

@@ -1,0 +1,22 @@
+command:
+  - uvicorn
+  - app:app
+  - --host
+  - 0.0.0.0
+  - --port
+  - "8000"
+
+user_api_scopes:
+  - model-serving
+  - sql
+
+resources:
+  - name: rag-bot-api-key
+    type: SECRET
+    secret:
+      secret_scope: rag-app-secrets
+      secret_key: bot_api_key
+
+env:
+  - name: BOT_API_KEY
+    valueFrom: rag-bot-api-key

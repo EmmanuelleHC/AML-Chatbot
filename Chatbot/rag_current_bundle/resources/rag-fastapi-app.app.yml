@@ -1,0 +1,6 @@
+resources:
+  apps:
+    rag_fastapi_app:
+      name: rag-fastapi-app
+      description: AML/CFT bilingual chat application
+      source_code_path: ../src/rag-fastapi-app
